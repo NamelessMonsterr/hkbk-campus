@@ -12,7 +12,7 @@
   this.resume=document.createElement('button');this.resume.className='guide__resume';this.resume.textContent='Continue with live voice';this.panel.appendChild(this.resume);
   this.resume.onclick=function(){self._startLive();self.panel.classList.remove('guide--details');};
   this.orb=document.createElement('button');this.orb.className='guide-orb';this.orb.type='button';this.orb.setAttribute('aria-label','Start voice guide and view microphone privacy');this.orb.textContent='●';document.body.appendChild(this.orb);
-  this.orb.onclick=function(){self.panel.classList.toggle('guide--details');self.orb.setAttribute('aria-expanded',String(self.panel.classList.contains('guide--details')));};
+  this.orb.onclick=function(){if(!self.active)self.start();var open=self.panel.classList.toggle('guide--details');self.orb.setAttribute('aria-expanded',String(open));};
   this.orbLabel=document.createElement('span');this.orbLabel.className='guide-orb-label';this.orbLabel.textContent='Tap to talk';document.body.appendChild(this.orbLabel);
   var fold=document.createElement('button');fold.className='guide__fold';fold.type='button';fold.textContent='Hide controls';fold.onclick=function(){self.panel.classList.remove('guide--details');};this.panel.appendChild(fold);
   var mute=document.createElement('button');mute.className='guide__mute';mute.type='button';mute.textContent='Mute mic';mute.onclick=function(){if(!self.live||!self.live.stream)return;self._muted=!self._muted;self.live.stream.getTracks().forEach(function(t){t.enabled=!self._muted;});mute.textContent=self._muted?'Unmute mic':'Mute mic';mute.setAttribute('aria-pressed',String(!!self._muted));self.orbLabel.textContent=self._muted?'Mic muted':'Listening';};this.panel.appendChild(mute);
